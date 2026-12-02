@@ -18,6 +18,7 @@ public class LinkedListDeque<T> {
         sentinel = new Node(null,null, null);
         sentinel.next = sentinel;
         sentinel.prev = sentinel;
+        size = 0;
     }
 
     public void addFirst(T i){
@@ -34,7 +35,7 @@ public class LinkedListDeque<T> {
         size += 1;
     }
 
-    private int size=0;
+    private int size;
     public int size(){
         return size;
     }
