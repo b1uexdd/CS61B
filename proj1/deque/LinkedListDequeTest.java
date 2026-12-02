@@ -1,12 +1,39 @@
 package deque;
 
 import org.junit.Test;
+
+import java.util.Optional;
+
+import static java.awt.Color.orange;
 import static org.junit.Assert.*;
 
 
 /** Performs some basic linked list tests. */
 public class LinkedListDequeTest {
 
+    @Test
+    public void intlisttest(){
+        LinkedListDeque<Integer> l = new LinkedListDeque<Integer>();
+        l.addFirst(3);
+        l.addFirst(5);
+        l.addLast(8);
+        assertEquals(3, l.size());
+        assertEquals(Integer.valueOf(5), l.get(0));
+        assertEquals(Integer.valueOf(3), l.get(1));
+        assertEquals(Integer.valueOf(8), l.get(2));
+    }
+
+    @Test
+    public void stringlisttest(){
+        LinkedListDeque<String> l = new LinkedListDeque<String>();
+        l.addFirst("apple");
+        l.addFirst("banana");
+        l.addLast("orange");
+        assertEquals(3, l.size());
+        assertEquals("banana", l.get(0));
+        assertEquals("apple", l.get(1));
+        assertEquals("orange", l.get(2));
+    }
     @Test
     /** Adds a few things to the list, checking isEmpty() and size() are correct,
      * finally printing the results.
@@ -15,7 +42,7 @@ public class LinkedListDequeTest {
     public void addIsEmptySizeTest() {
 
         System.out.println("Make sure to uncomment the lines below (and delete this print statement).");
-        /*
+
         LinkedListDeque<String> lld1 = new LinkedListDeque<String>();
 
 		assertTrue("A newly initialized LLDeque should be empty", lld1.isEmpty());
@@ -34,7 +61,7 @@ public class LinkedListDequeTest {
 
 		System.out.println("Printing out deque: ");
 		lld1.printDeque();
-		*/
+
     }
 
     @Test
@@ -42,7 +69,7 @@ public class LinkedListDequeTest {
     public void addRemoveTest() {
 
         System.out.println("Make sure to uncomment the lines below (and delete this print statement).");
-        /*
+
         LinkedListDeque<Integer> lld1 = new LinkedListDeque<Integer>();
 		// should be empty
 		assertTrue("lld1 should be empty upon initialization", lld1.isEmpty());
@@ -54,7 +81,7 @@ public class LinkedListDequeTest {
 		lld1.removeFirst();
 		// should be empty
 		assertTrue("lld1 should be empty after removal", lld1.isEmpty());
-        */
+
     }
 
     @Test
