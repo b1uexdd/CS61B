@@ -1,11 +1,11 @@
 package deque;
 
-public class LinkedListDeque<T> {
+public class LinkedListDeque<T> implements Deque<T>{
     public class Node {
         public T item;
         public Node next;
         public Node prev;
-        public Node(Node m, T i, Node n) {
+        private Node(Node m, T i, Node n) {
             item = i;
             next = n;
             prev = m;
@@ -21,6 +21,7 @@ public class LinkedListDeque<T> {
         size = 0;
     }
 
+    @Override
     public void addFirst(T i){
         Node first = new Node(sentinel, i, sentinel.next);
         sentinel.next = first;
@@ -28,6 +29,7 @@ public class LinkedListDeque<T> {
         size += 1;
     }
 
+    @Override
     public void addLast(T x){
         Node last = new Node(sentinel.prev, x, sentinel);
         sentinel.prev.next = last;
@@ -36,14 +38,12 @@ public class LinkedListDeque<T> {
     }
 
     private int size;
+    @Override
     public int size(){
         return size;
     }
 
-    public boolean isEmpty(){
-        return sentinel.next == sentinel;
-        }
-
+    @Override
     public void printDeque() {
         Node m = sentinel;
         while(m.next != sentinel){
@@ -53,6 +53,7 @@ public class LinkedListDeque<T> {
         IO.println();
     }
 
+    @Override
     public T removeFirst() {
         if(size != 0) {
             Node first = sentinel.next;
@@ -65,6 +66,7 @@ public class LinkedListDeque<T> {
         }
     }
 
+    @Override
     public T removeLast(){
         if(size != 0){
             Node last = sentinel.prev;
@@ -77,6 +79,7 @@ public class LinkedListDeque<T> {
         }
     }
 
+    @Override
     public T get(int index) {
         if (index >= size || index < 0) {
             return null;
