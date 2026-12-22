@@ -1,6 +1,9 @@
 package deque;
 
-public class LinkedListDeque<T> implements Deque<T>{
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+public class LinkedListDeque<T> implements Deque<T>, Iterable<T>{
     public class Node {
         public T item;
         public Node next;
@@ -107,5 +110,34 @@ public class LinkedListDeque<T> implements Deque<T>{
 
     public T getRecursive(int index){
         return helperget(index, sentinel.next);
+    }
+
+    @Override
+    public Iterator<T> iterator(){
+        return new LinkedListIterator();
+    }
+
+    private class LinkedListIterator implements Iterator<T>{
+        private Node pos;
+
+        public LinkedListIterator(){
+            pos = sentinel;
+        }
+
+        @Override
+        public boolean hasNext(){
+            return pos.next != sentinel;
+        }
+
+        @Override
+        public T next(){
+            if(hasNext()){
+                T returnItem = pos.next.item;
+                pos = pos.next;
+                return returnItem;
+            }else{
+                throw new NoSuchElementException();
+            }
+        }
     }
 }
